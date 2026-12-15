@@ -10,6 +10,11 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 :pencil: - chore  
 :microscope: - experimental
 
+## [2.1.0]
+- :x: `@playwright/test` and `webdriverio` are no longer dependencies of the package: install them in the project (`npm install @qavajs/playwright-wdio @playwright/test webdriverio`), so the project controls their versions and gets a single copy of each
+- :x: update `@qavajs/playwright-runner-adapter` to 3.0.0, which drops the `@cucumber/cucumber` dependency. The package re-exports the adapter, so cucumber internals (`formatterHelpers`, formatters, `world` / `context` proxies, `version`) are no longer exported; import the support code API (step definitions, hooks, parameter types, `DataTable`, `Status`, `World`) from `@qavajs/playwright-wdio` instead of `@cucumber/cucumber`
+- :rocket: step definitions using an undefined parameter type and hooks with invalid tag expressions fail at load with an error naming them (from `@qavajs/playwright-runner-adapter` 3.0.0)
+
 ## [2.0.0]
 - :rocket: support WebdriverIO v10 WebDriver BiDi sessions, where `switchFrame`/`switchWindow` were removed: frame and window steps keep the selected browsing context on the world (`world.browsingContext`), and steps run element lookups, scripts and input actions on it (`world.target`) and url, title and navigation on its tab (`world.tab`). Classic sessions keep the previous behaviour; e2e tests run in both modes
 - :rocket: `I switch to {value} window` matches a window handle, or part of the url, title or window name, in both session modes

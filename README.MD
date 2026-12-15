@@ -4,8 +4,10 @@ qavajs implementation for playwright wdio fixtures. Enables features of webdrive
 ## Installation
 
 ```bash
-npm install @qavajs/playwright-wdio
+npm install @qavajs/playwright-wdio @playwright/test webdriverio
 ```
+
+`@playwright/test` and `webdriverio` are not installed with the package: add them to the project, so it controls their versions.
 
 ## Configuration
 create `qavajs.config.ts`
