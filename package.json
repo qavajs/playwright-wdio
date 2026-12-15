@@ -1,6 +1,6 @@
 {
   "name": "@qavajs/playwright-wdio",
-  "version": "3.0.0",
+  "version": "2.1.0",
   "description": "steps to interact with playwright wdio adapter",
   "main": "./lib/index.js",
   "types": "./lib/index.d.ts",
